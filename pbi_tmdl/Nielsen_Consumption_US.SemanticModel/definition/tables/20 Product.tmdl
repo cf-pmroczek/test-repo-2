@@ -1,0 +1,777 @@
+table '20 Product'
+	lineageTag: bbbd7c65-0175-4499-b1c9-2508a458a1c7
+
+	column prod_skid
+		dataType: int64
+		isHidden
+		sourceProviderType: decimal(38, 10)
+		displayFolder: Extra Products
+		lineageTag: 6214816b-a141-4b87-8dd1-c376d362b31c
+		summarizeBy: none
+		sourceColumn: prod_skid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Audience'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: f5c0351b-33d1-402a-b626-d0b5d73226f2
+		summarizeBy: none
+		sourceColumn: pg_adnce_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base Pack Count'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: d5d6966a-732b-4541-b8b9-1aba6007c41d
+		summarizeBy: none
+		sourceColumn: pg_base_pack_cnt_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base Size'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: d1db735a-c209-4798-a24d-927c2eb759cf
+		summarizeBy: none
+		sourceColumn: pg_base_size_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Brand Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 805ff940-ce21-409d-97ee-ab23f5cbe92b
+		summarizeBy: none
+		sourceColumn: pg_brand_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: f8fd0040-4100-4e9a-a880-610352f1d04b
+		summarizeBy: none
+		sourceColumn: pg_categ_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Alignment'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 8aacbc2d-65a3-4342-aea2-d312b9a02034
+		summarizeBy: none
+		sourceColumn: pg_categ_algn_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Coverage'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 8be209cf-bf6e-4a08-b929-b1a89c5d6f21
+		summarizeBy: none
+		sourceColumn: pg_cvrg_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG DayPart'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: a2d2aabc-c017-45eb-83bb-05d0bf12fc22
+		summarizeBy: none
+		sourceColumn: pg_dyprt_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Diaper Size'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 04ac86f8-0c1a-416c-a5db-dbe7ef435e03
+		summarizeBy: none
+		sourceColumn: pg_diapr_size_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Form
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: a441ac6f-3099-4a2c-b3ea-32cccb2265d9
+		summarizeBy: none
+		sourceColumn: pg_form_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: e7f9f71e-4aca-4ab6-8e2f-1afeb1faa544
+		summarizeBy: none
+		sourceColumn: pg_gendr_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Size Group'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: f9a45386-d896-45b2-ba57-73de00d95c26
+		summarizeBy: none
+		sourceColumn: pg_grp_size_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Large Count Pack'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 19768d7e-a219-4610-9fd8-3f224dca2072
+		summarizeBy: none
+		sourceColumn: pg_large_cnt_pack_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 2f4991ef-af71-4b39-9909-bb81ed01c90d
+		summarizeBy: none
+		sourceColumn: pg_mfgr_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mega Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: c1dcdc59-b186-42a5-8176-fcd804f28408
+		summarizeBy: none
+		sourceColumn: pg_mega_categ_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mega Property'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 550939ce-383a-4464-855e-45ebb00a988c
+		summarizeBy: none
+		sourceColumn: pg_mega_prop_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natural
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 49bc47d7-0f22-4581-8c96-5eb0c6e9bf66
+		summarizeBy: none
+		sourceColumn: pg_natrl_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Pack Group'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 48b75e95-ecf0-4964-8c30-72bcf49c5bf3
+		summarizeBy: none
+		sourceColumn: pg_pack_grp_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Package Type'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 820fe41d-5279-4ef6-804a-5144eb40c6bc
+		summarizeBy: none
+		sourceColumn: pg_pkg_type_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Segment'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 0f474701-d87d-4a9c-91c8-dc88be974d25
+		summarizeBy: none
+		sourceColumn: pg_price_seg_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG PROMO ROTATION'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: faa81562-121a-4649-95c7-d7b4119ad2d9
+		summarizeBy: none
+		sourceColumn: pg_prmtn_rottn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Roll Equivalency'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 380d5261-dd25-437c-8699-8ffc40d5114f
+		summarizeBy: none
+		sourceColumn: pg_roll_eqvnc_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Roll Life'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 94d216d0-2784-4c5f-a968-154a801b3d36
+		summarizeBy: none
+		sourceColumn: pg_roll_life_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scent
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 1ccd9a69-b795-440b-af67-71884276f261
+		summarizeBy: none
+		sourceColumn: pg_scent_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sector Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 53bf5346-728b-4c48-aa19-368d14be063c
+		summarizeBy: none
+		sourceColumn: pg_sectr_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 9fb93f1d-39ea-47a4-871a-f05d1bce1912
+		summarizeBy: none
+		sourceColumn: pg_seg_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Sheet Size'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: fe78078d-19ac-460a-91ea-50bc79789279
+		summarizeBy: none
+		sourceColumn: pg_sheet_size_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Size'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 66fa74d3-5f25-4fa9-a2f7-dc11aed70614
+		summarizeBy: none
+		sourceColumn: pg_size_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SKU Base Description'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 6ca02e37-935d-4ada-8888-ad998b12f3f0
+		summarizeBy: none
+		sourceColumn: pg_sku_base_desc_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Brand'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 0c3f7f10-360c-410c-8cd9-50a54c2c96ca
+		summarizeBy: none
+		sourceColumn: pg_sub_brand_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Sector'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: b5df2476-0337-4908-b61d-933a78e4651d
+		summarizeBy: none
+		sourceColumn: pg_sbstr_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Super Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: e9edb6a2-65e6-4101-8287-62126771ba34
+		summarizeBy: none
+		sourceColumn: pg_super_categ_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG THICKNESS'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: f5f1397a-b082-4a9a-a3fe-61a161f11403
+		summarizeBy: none
+		sourceColumn: pg_thkns_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Total Pack Count'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 587f9fc1-308a-47c2-9222-32042315aa78
+		summarizeBy: none
+		sourceColumn: pg_tot_pack_cnt_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: f78229df-7f67-44d4-9ddc-1a5d9ee4f5e4
+		summarizeBy: none
+		sourceColumn: pg_type_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Washload
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: e8993e8b-2ca0-4120-9456-1d7a9031d2f9
+		summarizeBy: none
+		sourceColumn: pg_wshld_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Market Base Size'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 20a393c8-e53e-411e-af1d-f6e9109668ad
+		summarizeBy: none
+		sourceColumn: base_size_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prod Form'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 22fc23ab-4758-4adf-bfef-aad9d62a908c
+		summarizeBy: none
+		sourceColumn: form_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item GTIN'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: fa0a14e9-a4fb-4574-a405-b2bda8cd0af8
+		summarizeBy: none
+		sourceColumn: gtin_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Description'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 6cae3d24-781d-4cd0-9466-aa002bdd3e44
+		summarizeBy: none
+		sourceColumn: long_prod_desc_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 237be038-4613-4624-9dfe-ba63377e86ca
+		summarizeBy: none
+		sourceColumn: mfgr_name_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Multipack
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 0e610ccc-3078-4490-87f1-f4f2258f52e8
+		summarizeBy: none
+		sourceColumn: mltpk_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sheet Count'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 432d2c79-0a57-4d8d-b730-358c91f7aa17
+		summarizeBy: none
+		sourceColumn: sheet_cnt_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Short Product Description'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 582ae27a-1142-42e4-b781-86e1db820e96
+		summarizeBy: none
+		sourceColumn: short_prod_desc_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 4032ba81-826a-4ce9-a8bb-c07c728210ce
+		summarizeBy: none
+		sourceColumn: sub_categ_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPC
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 73684fb5-7cf7-43d1-bc37-05c922acf907
+		summarizeBy: none
+		sourceColumn: upc_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UPC Detail'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: a8e92529-0d7a-4dcb-aadb-fd56c3b93ffe
+		summarizeBy: none
+		sourceColumn: upc_detl_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG PRICE ROTATION'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 58f57183-32ab-410e-946b-49274faf009d
+		summarizeBy: none
+		sourceColumn: pg_price_rottn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Pillar'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: d7e760ef-c39d-4841-8ae4-9dfbab9d452f
+		summarizeBy: none
+		sourceColumn: pg_plr_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aisle
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: cc600db7-b840-4adf-9057-d9dca8bbeb6b
+		summarizeBy: none
+		sourceColumn: pg_aisle_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US Official'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: f6b673dc-830b-4ac8-84b4-c8cc4f485549
+		summarizeBy: none
+		sourceColumn: pg_us_offcl_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Size'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 917c7b6b-8b12-48cb-b0ea-b03ba2ce73ba
+		summarizeBy: none
+		sourceColumn: tot_size_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column all_prod_name
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Extra Products
+		lineageTag: 5cb9dad1-8f45-4e1e-8621-d53145ec245e
+		summarizeBy: none
+		sourceColumn: all_prod_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Benefit'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 04840337-aa8e-4554-9fb9-863f57427e0e
+		summarizeBy: none
+		sourceColumn: pg_benft_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Color'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 3bd2c01a-3a18-45ff-91f8-2c2e0f186595
+		summarizeBy: none
+		sourceColumn: pg_color_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Ingredient'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: bc4e0b7e-a9ac-432a-ad26-1a08889e0dd6
+		summarizeBy: none
+		sourceColumn: pg_ingr_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG SKU DETAIL'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: f6f9c8f0-fddb-4418-afaf-9b0b7c17fd21
+		summarizeBy: none
+		sourceColumn: pg_sku_detl_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tier
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 0286f64c-12f0-4068-9ad4-6953df33dc18
+		summarizeBy: none
+		sourceColumn: pg_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column basic_size_txt
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Extra Products
+		lineageTag: 88e1062a-17fa-41fe-875a-084bb3b7222c
+		summarizeBy: none
+		sourceColumn: basic_size_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Absorbency'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 598dd680-eaaa-442d-9810-7253eef020fd
+		summarizeBy: none
+		sourceColumn: pg_absbc_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Product Size'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 0cc855fa-8fd9-46a9-8955-bf1b161f1f72
+		summarizeBy: none
+		sourceColumn: pg_prod_size_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 966fab83-1c93-4376-9b3f-2b04ee4664ff
+		summarizeBy: none
+		sourceColumn: pg_sku_num_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Promoted Product Group'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 00 Top Attributes
+		lineageTag: 3407105b-8938-4641-842e-44b3b6f95b7b
+		summarizeBy: none
+		sourceColumn: pg_prmtd_prod_grp
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Promoted Product ID'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: fce2425f-9a85-4063-b531-470106498c42
+		summarizeBy: none
+		sourceColumn: pg_prmtd_prod_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Base Roll Eqvlnc'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 1f5f36d4-1399-477b-a329-7f800fe3f8e0
+		summarizeBy: none
+		sourceColumn: pg_base_roll_eqvnc_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Base Roll Life'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: f4a3f0a2-deef-4f52-8574-aa486373f0a5
+		summarizeBy: none
+		sourceColumn: pg_base_roll_life_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Ext Roll Life'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: 8de8c1a5-bfa8-4c7c-978a-675c0a312cc0
+		summarizeBy: none
+		sourceColumn: pg_extra_roll_life_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Roll Equivalency'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: a9eaad8e-cef0-496b-abdd-ec19637a153a
+		summarizeBy: none
+		sourceColumn: pg_roll_eqvnc_grp_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Group Subbrand'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: be49cd22-e611-4d2c-9709-ee0cacef60a7
+		summarizeBy: none
+		sourceColumn: pg_grp_sub_brand_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Shopper Segment'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: a305e54f-5ab6-4546-b26d-1aaffaf495c0
+		summarizeBy: none
+		sourceColumn: pg_shppr_seg
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Shelf Segment'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 10 Additional Attributes
+		lineageTag: dc7b1f2d-0e24-4d5b-81b2-e985300ab7df
+		summarizeBy: none
+		sourceColumn: pg_shelf_seg_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column PG11
+		dataType: string
+		displayFolder: 10 Additional Attributes
+		lineageTag: 1d358a11-725d-46fc-8fba-3dc1a1195626
+		summarizeBy: none
+		sourceColumn: prod_11_txt
+
+		annotation SummarizationSetBy = Automatic
+
+	column srce_sys_id
+		dataType: int64
+		isHidden
+		sourceProviderType: decimal(38, 10)
+		displayFolder: Extra Products
+		lineageTag: 887e0bb4-d2e2-49b0-9e35-87eb3f84cf05
+		summarizeBy: none
+		sourceColumn: srce_sys_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column run_id
+		dataType: int64
+		isHidden
+		sourceProviderType: decimal(38, 10)
+		displayFolder: Extra Products
+		lineageTag: a00d3661-a25e-42d4-a54f-2381788a2f00
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition prod_dim = m
+		mode: dual
+		dataView: full
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(#"Server Hostname", #"HTTP Path", [Catalog=#"Catalog Name", Database=null, EnableAutomaticProxyDiscovery=null, Implementation=#"ADBC enable"]){[Name=#"Catalog Name",Kind="Database"]}[Data], 
+				    "
+				        tp2_gold.tp_prod_dim_us_wk
+				    "
+				    , null, [EnableFolding=true])
+				in 
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+

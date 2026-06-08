@@ -1,0 +1,316 @@
+table '11 Time Nielsen Calendar'
+	lineageTag: 1ae12f43-81df-427c-8070-0907f03f2eff
+
+	/// Latest data date (previous day of maximum week end date)
+	measure 'Data Thru' = ```
+			
+			CALCULATE(
+			    FORMAT(MAX('00 Measures'[week_end_date]) - 1, "MM/DD/YYYY"),
+			    ALL('00 Measures'),
+			    ALL('10 Time Nielsen Rolling Periods')
+			)
+			
+			```
+		displayFolder: Period Measures
+		lineageTag: 936044fa-11ae-4dab-9b50-3a7db5dd4fc3
+
+	/// Date value for Week Start Date.
+	column 'Week Start Date'
+		dataType: dateTime
+		displayFolder: Period Dates
+		lineageTag: 50dc4d61-80db-4a60-b269-092a5a4d93d5
+		sourceColumn: time_perd_start_date
+
+	/// Date value for Week End Date.
+	column 'Week End Date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		displayFolder: Period Dates
+		lineageTag: 0e12c013-c98e-4b89-affe-0a1b367ca293
+		sourceColumn: time_perd_end_date
+
+	/// Date value for Month Start Date.
+	column 'Month Start Date'
+		dataType: dateTime
+		displayFolder: Period Dates
+		lineageTag: 9cc3f821-a3f2-4e33-8af7-8bb9a3b73bd8
+		sourceColumn: mth_start_date_nielsen
+
+	/// Date value for Month End Date.
+	column 'Month End Date'
+		dataType: dateTime
+		displayFolder: Period Dates
+		lineageTag: bddfd22b-2252-4953-a845-f90f03420dd3
+		sourceColumn: mth_end_date_nielsen
+
+	/// Date value for Quarter End Date(Nielsen/445).
+	column 'Quarter End Date(Nielsen/445)'
+		dataType: dateTime
+		displayFolder: Nielsen/445 Periods
+		lineageTag: 1111e6a2-18a6-4536-a543-f55bbca01671
+		sourceColumn: PG_Quarter_End_Date_Nielsen
+
+	/// Date value for Quarter Start Date(Nielsen/445).
+	column 'Quarter Start Date(Nielsen/445)'
+		dataType: dateTime
+		displayFolder: Nielsen/445 Periods
+		lineageTag: 0b128f33-6ede-423a-8965-7d4d2cfcc865
+		sourceColumn: PG_Quarter_Start_Date_Nielsen
+
+	/// Date value for Year Start Date(Nielsen/445).
+	column 'Year Start Date(Nielsen/445)'
+		dataType: dateTime
+		displayFolder: Nielsen/445 Periods
+		lineageTag: a9635807-b778-4682-beaf-307ffe7b812d
+		sourceColumn: PG_Year_Start_Date_Nielsen
+
+	/// Date value for Year End Date(Nielsen/445).
+	column 'Year End Date(Nielsen/445)'
+		dataType: dateTime
+		displayFolder: Nielsen/445 Periods
+		lineageTag: 7e8a3265-2bca-4cf2-8f87-f6303d79292a
+		sourceColumn: PG_Year_End_Date_Nielsen
+
+	/// Ordering value for Month Number.
+	column 'Month Number'
+		dataType: int64
+		displayFolder: Period Order
+		lineageTag: e7b2cdb0-f967-40c1-a9b9-a21d848883d9
+		sourceColumn: Month_of_Year
+
+	/// Ordering value for PG Month Number.
+	column 'PG Month Number'
+		dataType: int64
+		displayFolder: Period Order
+		lineageTag: 026d2f6c-c3bc-44e8-8cf6-0e3dd256afe5
+		sourceColumn: PG_Month_of_Year
+
+	/// Ordering value for Quarter Number.
+	column 'Quarter Number'
+		dataType: int64
+		displayFolder: Period Order
+		lineageTag: 816588c5-4a25-485d-b239-37d6f4e0a629
+		sourceColumn: Quarter_of_Year
+
+	/// Ordering value for PG Quarter Number.
+	column 'PG Quarter Number'
+		dataType: int64
+		displayFolder: Period Order
+		lineageTag: c6af50b6-8247-496c-af02-96d527e0a819
+		sourceColumn: PG_Quarter_of_Year
+
+	/// Attribute for Month Short Name.
+	column 'Month Short Name'
+		dataType: string
+		displayFolder: Period Name
+		lineageTag: 27ad7e3b-a740-4f84-aa68-264011b7c23e
+		sourceColumn: Month_Short_Name
+
+	/// Attribute for Quarter Name.
+	column 'Quarter Name'
+		dataType: string
+		displayFolder: Period Name
+		lineageTag: f173f875-57c5-4d29-9b1d-14a0771517d5
+		sourceColumn: Quarter_Name
+
+	/// Ordering value for Week Order.
+	column 'Week Order'
+		dataType: int64
+		displayFolder: Period Order
+		lineageTag: b51589f8-2cbb-4d19-8d6a-c9060e4f4a2f
+		sourceColumn: week_order
+
+	/// Attribute for PG Year.
+	column 'PG Year'
+		dataType: string
+		displayFolder: Period Name
+		lineageTag: f4dd0b7d-a2e1-4934-b7a8-24565a864e5f
+		sourceColumn: PG_Year
+
+	/// Date value for Quarter End Date.
+	column 'Quarter End Date'
+		dataType: dateTime
+		displayFolder: Period Dates
+		lineageTag: fec5cf70-cd17-4ce5-a922-28badfee6784
+		sourceColumn: Quarter_End_Date_Nielsen
+
+	/// Date value for Quarter Start Date.
+	column 'Quarter Start Date'
+		dataType: dateTime
+		displayFolder: Period Dates
+		lineageTag: cea1a5c0-ab7a-4751-b76a-1507af72d3de
+		sourceColumn: Quarter_Start_Date_Nielsen
+
+	/// Date value for Year Start Date.
+	column 'Year Start Date'
+		dataType: dateTime
+		displayFolder: Period Dates
+		lineageTag: 44bf2774-6cf6-4eff-a531-3f77b068a763
+		sourceColumn: Year_Start_Date_Nielsen
+
+	/// Date value for Year End Date.
+	column 'Year End Date'
+		dataType: dateTime
+		displayFolder: Period Dates
+		lineageTag: bf35df7c-25fd-4cae-a4be-d4eb1b301106
+		sourceColumn: Year_End_Date_Nielsen
+
+	/// Attribute for PG Month.
+	column 'PG Month'
+		dataType: string
+		displayFolder: Period Name
+		lineageTag: fc0249d8-126c-4a20-8f0a-ce44e3394452
+		sourceColumn: PG_Month
+
+	/// Attribute for PG Quarter.
+	column 'PG Quarter'
+		dataType: string
+		displayFolder: Period Name
+		lineageTag: 31ae755a-fc11-471b-bfd3-25fabe4270a3
+		sourceColumn: PG_Quarter
+		sortByColumn: 'Quarter Order'
+
+	/// Attribute for Month.
+	column Month
+		dataType: string
+		displayFolder: Period Name
+		lineageTag: 36eec51e-edfc-4791-9f82-2513be6559dd
+		sourceColumn: Month
+
+	/// Attribute for Month Name.
+	column 'Month Name'
+		dataType: string
+		displayFolder: Period Name
+		lineageTag: 6d72adb7-3faf-4409-ba49-cf6249c2526e
+		sourceColumn: Month_Name
+
+	/// Attribute for Quarter.
+	column Quarter
+		dataType: string
+		displayFolder: Period Name
+		lineageTag: ee8ac537-7236-4ccb-a770-09c463d21709
+		sourceColumn: Quarter
+		sortByColumn: 'Quarter Order'
+
+	/// Attribute for Year.
+	column Year
+		dataType: string
+		displayFolder: Period Name
+		lineageTag: 27096c21-c283-46fc-9238-851e3733547a
+		sourceColumn: Year
+
+	/// Ordering value for Month Order.
+	column 'Month Order'
+		dataType: int64
+		displayFolder: Period Order
+		lineageTag: 7b5fc462-f819-4417-99c2-d84c96c409b5
+		sourceColumn: Month_Order
+
+	/// Ordering value for Quarter Order.
+	column 'Quarter Order'
+		dataType: int64
+		displayFolder: Period Order
+		lineageTag: 3ecf120d-2e2a-42b7-b666-6762b111d7c7
+		sourceColumn: Quarter_Order
+
+	/// Ordering value for Year Order Name.
+	column 'Year Order Name'
+		dataType: int64
+		displayFolder: Period Order
+		lineageTag: f7b66370-6c8e-4704-98f2-d08455cf7a29
+		sourceColumn: Year_Order
+
+	/// Ordering value for Week Number.
+	column 'Week Number'
+		dataType: int64
+		displayFolder: Period Order
+		lineageTag: 71821be1-1af7-400d-a858-2f81afe039ae
+		sourceColumn: Week_of_Year
+
+	/// Ordering value for PG Week Number.
+	column 'PG Week Number'
+		dataType: int64
+		displayFolder: Period Order
+		lineageTag: 6022b338-a608-434d-9a79-3b8376879f67
+		sourceColumn: PG_Week_of_Year
+
+	/// Identifier for time perd id.
+	column time_perd_id
+		dataType: string
+		isHidden
+		displayFolder: Hidden Periods
+		lineageTag: 64cbf2c6-aa58-4c1b-b8e9-2dddeaf7a592
+		summarizeBy: none
+		sourceColumn: time_perd_id
+
+	/// Identifier for time perd id ya.
+	column time_perd_id_ya
+		dataType: string
+		isHidden
+		displayFolder: Hidden Periods
+		lineageTag: cd275cdb-5422-49c8-bea3-3ce3301adb4d
+		summarizeBy: none
+		sourceColumn: time_perd_id_ya
+
+	/// Count metric for # Days In Month.
+	column '# Days In Month'
+		dataType: string
+		displayFolder: Period Dates
+		lineageTag: 0e80968d-4189-48fb-a941-ea7c4d329cc2
+		sourceColumn: nbr_of_days_in_Month
+
+	/// Count metric for # PG Days In Month.
+	column '# PG Days In Month'
+		dataType: string
+		displayFolder: Nielsen/445 Periods
+		lineageTag: 90f2e157-2add-4d94-9b9c-ebccc0f1156f
+		sourceColumn: nbr_of_days_in_PG_Month
+
+	/// Count metric for # Days In Qtr.
+	column '# Days In Qtr'
+		dataType: string
+		displayFolder: Period Dates
+		lineageTag: f424e7fa-c9d0-4d40-b781-8d27a0d04fda
+		sourceColumn: nbr_of_days_in_Quarter
+
+	/// Count metric for # PG Days In Qtr.
+	column '# PG Days In Qtr'
+		dataType: string
+		displayFolder: Nielsen/445 Periods
+		lineageTag: 604c4f22-4a88-48c7-a714-612ed0333a6d
+		sourceColumn: nbr_of_days_in_PG_Quarter
+
+	/// Count metric for # Days In Yr.
+	column '# Days In Yr'
+		dataType: string
+		displayFolder: Period Dates
+		lineageTag: 8f4d4e92-84c1-48de-aa24-f27cfa7b503f
+		sourceColumn: nbr_of_days_in_Year
+
+	/// Count metric for # PG Days In Yr.
+	column '# PG Days In Yr'
+		dataType: string
+		displayFolder: Nielsen/445 Periods
+		lineageTag: 3961254f-c49a-4da7-a428-3a9fd703b385
+		sourceColumn: nbr_of_days_in_PG_Year
+
+	/// Attribute for Week.
+	column Week
+		dataType: string
+		displayFolder: Period Name
+		lineageTag: 98d47c03-3707-478e-b547-610dee2d0b7c
+		sourceColumn: Week
+
+	partition nielsen_calendar = m
+		mode: dual
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(#"Server Hostname", #"HTTP Path", [Catalog=#"Catalog Name", Database=null, EnableAutomaticProxyDiscovery=null, Implementation=#"ADBC enable"]){[Name=#"Catalog Name",Kind="Database"]}[Data], 
+				    "
+				        tp2_gold.nielsen_calendar_us_wk
+				    "
+				    , null, [EnableFolding=true])
+				in 
+				    Source
+				```
+

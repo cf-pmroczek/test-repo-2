@@ -1,0 +1,67 @@
+table '21 Product Custom Agg'
+	lineageTag: 3900174f-e4c5-43fc-8c02-2f92778f2a9e
+
+	column prod_skid
+		dataType: int64
+		isHidden
+		sourceProviderType: decimal(38, 10)
+		displayFolder: Ignore
+		lineageTag: 7fb89780-c752-46b9-90ab-deb662816255
+		summarizeBy: none
+		sourceColumn: prod_skid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Brand
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 15e25b25-7139-4f19-8ccd-2244bc34e7f9
+		summarizeBy: none
+		sourceColumn: brand_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custom Aggregate Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9f9cac63-0782-41ab-bcf2-59d78822bd7e
+		summarizeBy: none
+		sourceColumn: cstm_agg_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2bfce81f-850c-40e9-8093-8065315804a5
+		summarizeBy: none
+		sourceColumn: manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Group Subbrand'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 8445a13a-ce65-44fa-b646-1374cb431bff
+		summarizeBy: none
+		sourceColumn: group_subrand
+
+		annotation SummarizationSetBy = Automatic
+
+	partition product_agg_dim = m
+		mode: dual
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(#"Server Hostname", #"HTTP Path", [Catalog=#"Catalog Name", Database=null, EnableAutomaticProxyDiscovery=null, Implementation=#"ADBC enable"]){[Name=#"Catalog Name",Kind="Database"]}[Data], 
+				    "
+				        tp2_gold.tp_prod_cstm_agg_dim_us
+				    "
+				    , null, [EnableFolding=true])
+				in 
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+

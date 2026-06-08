@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["market_dim","time_dim","trade_panel_us_fct","prod_dim","d10_time_rolling_nielsen445"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.116.966.0 (23.04)
+
+annotation TabularEditor_SerializeOptions = {"IgnoreInferredObjects":true,"IgnoreInferredProperties":true,"IgnoreTimestamps":true,"SplitMultilineStrings":true,"PrefixFilenames":false,"LocalTranslations":false,"LocalPerspectives":false,"SortArrays":false,"LocalRelationships":false,"Levels":["Data Sources","Shared Expressions","Perspectives","Relationships","Roles","Tables","Tables/Columns","Tables/Hierarchies","Tables/Measures","Tables/Partitions","Tables/Calculation Items","Translations"]}
+
+annotation __TEdtr = 1
+
+annotation __LastRPTime = 134050051629612467
+
+ref table '30 Customer'
+ref table '00 Measures'
+ref table '20 Product'
+ref table '10 Time Nielsen Rolling Periods'
+ref table '11 Time Nielsen Calendar'
+ref table '21 Product Custom Agg'
+ref table '31 Customer Custom Agg'
+ref table 'Custom Agg Bridge'
+ref table 'Product Agg Bridge'
+
+ref cultureInfo en-US
+

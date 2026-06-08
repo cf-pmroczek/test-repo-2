@@ -1,0 +1,75 @@
+table '10 Time Nielsen Rolling Periods'
+	lineageTag: 3c7c8a07-8d6e-4f22-b786-06533c191d79
+
+	column 'Latest Periods'
+		dataType: string
+		lineageTag: 18fbc4d3-7273-49d7-8321-aadfdaad4461
+		summarizeBy: none
+		sourceColumn: rolling_time_period
+		sortByColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest Period Group'
+		dataType: string
+		lineageTag: 6a5b731d-c5b8-44ef-9a33-70bfe4db5040
+		summarizeBy: none
+		sourceColumn: rolling_time_period_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week End Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		displayFolder: Hidden Periods
+		lineageTag: 29f479de-b7d2-4097-86f0-911515175be1
+		summarizeBy: none
+		sourceColumn: time_perd_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column period_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Hidden Periods
+		lineageTag: 71502390-115c-4016-8814-288216a37415
+		summarizeBy: sum
+		sourceColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest Periods- Desc'
+		dataType: string
+		lineageTag: ce6dc834-b7a1-4144-bc44-7c47812c75bf
+		summarizeBy: none
+		sourceColumn: rolling_time_period_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_perd_id
+		dataType: string
+		isHidden
+		displayFolder: Hidden Periods
+		lineageTag: 36acc7fe-cde2-49e7-b8cf-01261cc2404c
+		summarizeBy: none
+		sourceColumn: time_perd_id
+
+	partition time_rolling_nielsen = m
+		mode: dual
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(#"Server Hostname", #"HTTP Path", [Catalog=#"Catalog Name", Database=null, EnableAutomaticProxyDiscovery=null, Implementation=#"ADBC enable"]){[Name=#"Catalog Name",Kind="Database"]}[Data], 
+				    "
+				        tp2_gold.nielsen_rolling_periods_us_wk
+				    "
+				    , null, [EnableFolding=true])
+				in 
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+

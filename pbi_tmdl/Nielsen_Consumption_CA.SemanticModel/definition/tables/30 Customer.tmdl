@@ -1,0 +1,135 @@
+table '30 Customer'
+	lineageTag: 308978f0-3bd4-43ba-ac49-93ee12a11284
+
+	column mkt_skid
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 9562634f-a503-41b2-82e3-8e5756fdd03f
+		summarizeBy: none
+		sourceColumn: mkt_skid
+
+		annotation SummarizationSetBy = Automatic
+
+	column mkt_name
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3ac27902-dc87-4a52-9bcc-c9b7599628ba
+		summarizeBy: none
+		sourceColumn: mkt_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column mkt_desc
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 239fe1b2-2d52-4f83-ad0f-f3ee747641b1
+		summarizeBy: none
+		sourceColumn: mkt_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Team Name'
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		displayFolder: P&G Customers
+		lineageTag: 4aa2beac-048e-4813-bfbb-f55ce004f13b
+		summarizeBy: none
+		sourceColumn: 20_customer_team_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		displayFolder: P&G Customers
+		lineageTag: 3f4e0a2c-3560-444b-9373-8666b02658d9
+		summarizeBy: none
+		sourceColumn: 30_customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Channel'
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		displayFolder: P&G Customers
+		lineageTag: d2b8231d-b8aa-4095-9ccf-5e3f9d213fe7
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nielsen Channel'
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Nielsen Retailers
+		lineageTag: 2ce9e981-afd6-4257-906e-d99144b153e6
+		summarizeBy: none
+		sourceColumn: nielsen_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nielsen Account Total'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Nielsen Retailers
+		lineageTag: b7093030-27f6-4639-a847-942049df7b08
+		summarizeBy: none
+		sourceColumn: nielsen_account_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nielsen Account Banner'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Nielsen Retailers
+		lineageTag: ec764cb7-966b-4428-a523-93988508dcb2
+		summarizeBy: none
+		sourceColumn: nielsen_account_banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local Nielsen Region'
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Nielsen Retailers
+		lineageTag: c2ffeb2d-c524-4470-b4df-91df65695f43
+		summarizeBy: none
+		sourceColumn: local_nielsen_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custom Market'
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Custom Market
+		lineageTag: bdbdb661-7305-4677-85e6-6ce4648df515
+		summarizeBy: none
+		sourceColumn: custom_mkt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mkt_dim = m
+		mode: dual
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(#"Server Hostname", #"HTTP Path", [Catalog=#"Catalog Name", Database=null, EnableAutomaticProxyDiscovery=null, Implementation=#"ADBC enable"]){[Name=#"Catalog Name",Kind="Database"]}[Data], 
+				    "
+				        tp2_gold.tp_mkt_dim_ca_wk
+				    "
+				    , null, [EnableFolding=true])
+				in 
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+

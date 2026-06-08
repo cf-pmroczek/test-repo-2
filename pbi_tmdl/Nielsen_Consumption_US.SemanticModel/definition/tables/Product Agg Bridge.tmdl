@@ -1,0 +1,32 @@
+table 'Product Agg Bridge'
+	isHidden
+	lineageTag: 7633c73c-b333-49ad-9640-aeec4f51e333
+
+	column prod_skid
+		dataType: int64
+		isHidden
+		sourceProviderType: decimal(38, 10)
+		displayFolder: Ignore
+		lineageTag: b87da6f5-9383-4ccd-aeec-157ff6b063b9
+		summarizeBy: none
+		sourceColumn: prod_skid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition prod_bridge = m
+		mode: dual
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(#"Server Hostname", #"HTTP Path", [Catalog=#"Catalog Name", Database=null, EnableAutomaticProxyDiscovery=null, Implementation=#"ADBC enable"]){[Name=#"Catalog Name",Kind="Database"]}[Data], 
+				    "
+				        tp2_gold.tp_prod_cstm_agg_bridge_us
+				    "
+				    , null, [EnableFolding=true])
+				in 
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+

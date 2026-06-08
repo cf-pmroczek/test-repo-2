@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Nielsen Consumption CA"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "84b99eeb-b0cf-467f-a1fe-14c3ad5fbcc7"
+  }
+}

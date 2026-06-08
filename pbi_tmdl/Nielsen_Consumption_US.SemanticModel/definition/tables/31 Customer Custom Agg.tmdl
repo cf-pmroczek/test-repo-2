@@ -1,0 +1,49 @@
+table '31 Customer Custom Agg'
+	lineageTag: ff9cf8df-24a7-44bd-8c26-7ccbf5f12596
+
+	column mkt_skid
+		dataType: int64
+		isHidden
+		sourceProviderType: decimal(38, 10)
+		displayFolder: Ignore
+		lineageTag: a7ddad6d-2d59-428f-89c6-d1ca6c923a69
+		summarizeBy: none
+		sourceColumn: mkt_skid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Channels/Markets
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4b68b61e-01c7-422f-97e2-8eef65719f2e
+		summarizeBy: none
+		sourceColumn: mkt_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custom Aggregate Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0f2bdd21-4f85-4586-adee-f19553e553c8
+		summarizeBy: none
+		sourceColumn: cstm_agg_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition market_agg_dim = m
+		mode: dual
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(#"Server Hostname", #"HTTP Path", [Catalog=#"Catalog Name", Database=null, EnableAutomaticProxyDiscovery=null, Implementation=#"ADBC enable"]){[Name=#"Catalog Name",Kind="Database"]}[Data], 
+				    "
+				        tp2_gold.tp_mkt_cstm_agg_dim_us
+				    "
+				    , null, [EnableFolding=true])
+				in 
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+

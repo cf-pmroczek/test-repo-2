@@ -1,0 +1,420 @@
+table '11 Time Nielsen Calendar'
+	lineageTag: 08b4ad3b-70bb-4c06-ae59-68a8e7a58452
+
+	measure 'Data Thru' = ```
+			
+			CALCULATE(
+			    FORMAT(MAX('00 Measures'[week_end_date]) - 1, "MM/DD/YYYY"),
+			    ALL('00 Measures'),
+			    ALL('10 Time Nielsen Rolling Periods')
+			)
+			
+			```
+		displayFolder: Period Measures
+		lineageTag: 8aaa49a7-9b90-4298-be7b-a3509886075d
+
+	column 'Year (445)'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: 445 Periods
+		lineageTag: fdbf2309-3981-4f41-9084-e73c87b8e8ed
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter (445)'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 445 Periods
+		lineageTag: 007e3bd6-b32b-4e4b-8f42-0a7b7dabd904
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month (445)'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 445 Periods
+		lineageTag: 317b02c4-7a86-477d-b8b4-6225034c7338
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week (445)'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 445 Periods
+		lineageTag: 047fdb89-927b-4e95-8f45-3291c6fe57cb
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Year(Nielsen/445)'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Nielsen/445
+		lineageTag: 130f1109-a5ff-41c4-bd9a-d05ef92d50f5
+		sourceColumn: PG_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Quarter(Nielsen/445)'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Nielsen/445
+		lineageTag: 15cfe4d4-6773-41de-b820-e860c0c7a11c
+		sourceColumn: PG_Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Month (445)'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 445 Periods
+		lineageTag: 1a4c537f-bf8f-4a91-a63f-3439329b205d
+		summarizeBy: none
+		sourceColumn: PG_Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Week (445)'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 445 Periods
+		lineageTag: 8eb66e0a-8d6d-4876-80c7-2eefb113afa4
+		sourceColumn: PG_Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name (445)'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: 445 Periods
+		lineageTag: 6c090012-3f0b-47e4-bfdc-908e8963ff74
+		summarizeBy: none
+		sourceColumn: Month_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month of Year (445)'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: 445 Periods
+		lineageTag: bef4f6b2-8e69-4070-9020-dbb73b42b99c
+		sourceColumn: Month_of_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month of Quarter (445)'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: 445 Periods
+		lineageTag: 0c52f40e-5ceb-4db9-b861-ada435fbb2cf
+		sourceColumn: Month_of_Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Number'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: Period Order
+		lineageTag: 98d6d317-8ff4-4e77-99d3-93caf3d8f14b
+		sourceColumn: Week_of_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Week Number'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: Period Order
+		lineageTag: 8327517b-2565-4bab-b138-d72fd3cfd00e
+		sourceColumn: PG_Week_of_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of Quarter (445)'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: 445 Periods
+		lineageTag: 9b822b20-6336-4408-9372-5b55ea99f60f
+		sourceColumn: Week_of_Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of Month (445)'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: 445 Periods
+		lineageTag: d48f72d1-b64b-40a5-980c-1a20b8fabfd2
+		sourceColumn: Week_of_Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start Date(Nielsen/445)'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		displayFolder: Nielsen/445
+		lineageTag: 1f8f6673-0572-40c8-bfcc-ae35d59b3dcd
+		sourceColumn: time_perd_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Week End Date(Nielsen/445)'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		displayFolder: Nielsen/445
+		lineageTag: c6767b8a-5d0d-4353-8d07-245ab74e9896
+		sourceColumn: time_perd_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month Start Date(Nielsen/445)'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		displayFolder: Nielsen/445
+		lineageTag: f925ec61-9652-49d0-880b-5f5686cb0793
+		sourceColumn: mth_start_date_nielsen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month End Date(Nielsen/445)'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		displayFolder: Nielsen/445
+		lineageTag: 2b06241d-3154-459f-aa35-860b588c8e51
+		sourceColumn: mth_end_date_nielsen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Quarter Start Date(Nielsen/445)'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		displayFolder: Nielsen/445
+		lineageTag: 6ce4bdd0-1cdd-493e-a44d-f42d79ec9465
+		sourceColumn: Quarter_Start_Date_Nielsen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Quarter End Date(Nielsen/445)'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		displayFolder: Nielsen/445
+		lineageTag: 215f3f5d-91dc-475a-96b4-4e090bfda4d3
+		sourceColumn: Quarter_End_Date_Nielsen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Nielsen Year Start Date(Nielsen/445)'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		displayFolder: Nielsen/445
+		lineageTag: 789b5794-5575-449b-9990-154d367dcaab
+		sourceColumn: Year_Start_Date_Nielsen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Nielsen Year End Date(Nielsen/445)'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		displayFolder: Nielsen/445
+		lineageTag: 47843739-1440-4a9b-a41a-efbbfdfa003a
+		sourceColumn: Year_End_Date_Nielsen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'PG Year Start Date(Nielsen/445)'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		displayFolder: Nielsen/445
+		lineageTag: cd3e330a-a813-4650-815d-73266337784d
+		sourceColumn: PG_Year_Start_Date_Nielsen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'PG Year End Date(Nielsen/445)'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		displayFolder: Nielsen/445
+		lineageTag: b87e34e6-f937-4194-aceb-6a01467f3d9b
+		sourceColumn: PG_Year_End_Date_Nielsen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: Period Order
+		lineageTag: 333ef5f9-fb32-4162-aba7-1fe44d28ffdf
+		sourceColumn: Month_of_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Month Number'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: Period Order
+		lineageTag: 3fc130cb-4c4c-403b-be93-da785440346a
+		sourceColumn: PG_Month_of_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Number'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: Period Order
+		lineageTag: fec43510-d375-49da-9478-d4aaf6b8db2a
+		sourceColumn: Quarter_of_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Quarter Number'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: Period Order
+		lineageTag: 2a9278ff-7318-4b6f-a45e-09f3696652c2
+		sourceColumn: PG_Quarter_of_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Period Name
+		lineageTag: fea62382-ed9d-450a-8985-5851ba9498b5
+		summarizeBy: none
+		sourceColumn: Month_Short_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Period Name
+		lineageTag: c3d14373-0afe-44bf-b219-84989d22ec8b
+		summarizeBy: none
+		sourceColumn: Quarter_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Order Name'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: Period Order
+		lineageTag: 85452d9d-e455-486a-a25a-86f79c1678ff
+		sourceColumn: Year_Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PG Fiscal Year Order (445)'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: 445 Periods
+		lineageTag: 5e598eb4-4d69-49e8-95da-7202bb8f2596
+		sourceColumn: PG_Year_Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Order'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: Period Order
+		lineageTag: 3de1b344-4bed-4b82-a4b5-54c6e09ffd19
+		sourceColumn: Quarter_Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Order'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: Period Order
+		lineageTag: 283e7709-0adc-4429-a894-3cf62b38aea9
+		sourceColumn: Month_Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Order'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: Period Order
+		lineageTag: 1a61ef4a-c702-4d5e-a33a-fbc65ce7219d
+		sourceColumn: week_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_perd_id
+		dataType: string
+		isHidden
+		displayFolder: Hidden Periods
+		lineageTag: 3e953bbc-306c-461e-a70c-ebd1dde985ed
+		summarizeBy: none
+		sourceColumn: time_perd_id
+
+	column time_perd_id_ya
+		dataType: string
+		isHidden
+		displayFolder: Hidden Periods
+		lineageTag: 95a5c9a6-c768-456d-928a-ed50ce8a1a0c
+		summarizeBy: none
+		sourceColumn: time_perd_id_ya
+
+	partition nielsen_calendar = m
+		mode: dual
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(#"Server Hostname", #"HTTP Path", [Catalog=#"Catalog Name", Database=null, EnableAutomaticProxyDiscovery=null, Implementation=#"ADBC enable"]){[Name=#"Catalog Name",Kind="Database"]}[Data], 
+				    "
+				        tp2_gold.nielsen_calendar_ca_wk
+				    "
+				    , null, [EnableFolding=true])
+				in 
+				    Source
+				```
+

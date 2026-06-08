@@ -1,0 +1,84 @@
+table '10 Time Nielsen Rolling Periods'
+	lineageTag: b802e3df-f608-41f3-90ba-ead67eb0beea
+
+	column 'Latest Periods'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Latest Periods
+		lineageTag: ea566af5-5f6d-43b8-8d20-df7c152825b1
+		summarizeBy: none
+		sourceColumn: rolling_time_period
+		sortByColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest Period Group'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Latest Periods
+		lineageTag: 86b24cd6-f73e-42ba-80a0-5f86634f8476
+		summarizeBy: none
+		sourceColumn: rolling_time_period_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week End Date'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		sourceProviderType: date
+		displayFolder: Hidden Periods
+		lineageTag: 6618bddd-cf51-402b-adbd-7bf896004d44
+		summarizeBy: none
+		sourceColumn: time_perd_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column period_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		displayFolder: Hidden Periods
+		lineageTag: d8a9daf4-eddb-4860-9ab9-2703036147ad
+		summarizeBy: sum
+		sourceColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest Periods- Desc'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Latest Periods
+		lineageTag: c9ee62ce-447f-4b5d-ab4a-ca53c3a38d1e
+		summarizeBy: none
+		sourceColumn: rolling_time_period_desc
+		sortByColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_perd_id
+		dataType: string
+		isHidden
+		displayFolder: Hidden Periods
+		lineageTag: 79295e70-3cf8-4ef6-b141-194ad2f19a73
+		summarizeBy: none
+		sourceColumn: time_perd_id
+
+	partition nielsen_time_rolling = m
+		mode: dual
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(#"Server Hostname", #"HTTP Path", [Catalog=#"Catalog Name", Database=null, EnableAutomaticProxyDiscovery=null, Implementation=#"ADBC enable"]){[Name=#"Catalog Name",Kind="Database"]}[Data], 
+				    "
+				        tp2_gold.nielsen_rolling_periods_ca_wk
+				    "
+				    , null, [EnableFolding=true])
+				in 
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+

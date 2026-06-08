@@ -1,0 +1,12 @@
+expression 'HTTP Path' = "#{TmdlPath}#" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 25290ebc-b3fc-438c-93b8-62d6534420e4
+
+expression 'Server Hostname' = "#{TmdlHostname}#" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1c146a49-8bbe-4232-a839-4a1ffa5aecfc
+
+expression 'ADBC enable' = null
+	lineageTag: 8765d568-8467-497b-8132-3ab6dd569ed5
+
+expression 'Catalog Name' = "dap_na_43_dev" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2299fb12-8555-4893-bb27-b4a3db06b420
+

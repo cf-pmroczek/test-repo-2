@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["nielsen_calendar_ca","nielsen_time_rolling_ca","mm_mkt_dim_vw_ca","mm_prod_dim_vw_ca","mm_time_perd_fdim_vw_ca","mm_tp_fct_ca"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.117.984.0 (23.05)
+
+annotation TabularEditor_SerializeOptions = {"IgnoreInferredObjects":true,"IgnoreInferredProperties":true,"IgnoreTimestamps":true,"SplitMultilineStrings":true,"PrefixFilenames":false,"LocalTranslations":false,"LocalPerspectives":false,"LocalRelationships":false,"Levels":["Data Sources","Shared Expressions","Perspectives","Relationships","Roles","Tables","Tables/Columns","Tables/Hierarchies","Tables/Measures","Tables/Partitions","Tables/Calculation Items","Translations"]}
+
+annotation __TEdtr = 1
+
+annotation __LastRPTime = 134050269375460012
+
+ref table '11 Time Nielsen Calendar'
+ref table '10 Time Nielsen Rolling Periods'
+ref table '30 Customer'
+ref table '20 Product'
+ref table '00 Measures'
+
+ref cultureInfo en-US
+

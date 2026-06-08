@@ -1,0 +1,91 @@
+table '30 Customer'
+	lineageTag: 590681b3-b419-435d-9f21-28d468b05dd6
+
+	column mkt_skid
+		dataType: int64
+		isHidden
+		sourceProviderType: decimal(38, 10)
+		displayFolder: Ignore
+		lineageTag: ee6c0838-e0bb-40fa-9d54-74495b53a781
+		summarizeBy: none
+		sourceColumn: mkt_skid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Channels/Markets
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: dadea710-7439-431c-a49b-c80cc96364af
+		summarizeBy: none
+		sourceColumn: mkt_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nielsen Account Banner'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ba5dd558-5883-4fb2-9b70-5bfa14d9cdc3
+		summarizeBy: none
+		sourceColumn: mkt_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cntry_name
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		displayFolder: Ignore
+		lineageTag: 0e33b987-8dc8-4120-9ffd-da2eb099eecf
+		summarizeBy: none
+		sourceColumn: cntry_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nielsen Account Total'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6cb73fe4-4855-4258-8b45-12df247ae214
+		summarizeBy: none
+		sourceColumn: nielsen_account_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nielsen Channel'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1616736b-fdbe-42b8-9422-6c9571be3e2d
+		summarizeBy: none
+		sourceColumn: nielsen_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column srce_sys_id
+		dataType: int64
+		isHidden
+		sourceProviderType: decimal(38, 10)
+		displayFolder: Ignore
+		lineageTag: 340fa90b-5855-4ba6-96a7-93d545e9bb60
+		summarizeBy: none
+		sourceColumn: srce_sys_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition market_dim = m
+		mode: dual
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(#"Server Hostname", #"HTTP Path", [Catalog=#"Catalog Name", Database=null, EnableAutomaticProxyDiscovery=null, Implementation=#"ADBC enable"]){[Name=#"Catalog Name",Kind="Database"]}[Data], 
+				    "
+				        tp2_gold.tp_mkt_dim_us_wk
+				    "
+				    , null, [EnableFolding=true])
+				in 
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+

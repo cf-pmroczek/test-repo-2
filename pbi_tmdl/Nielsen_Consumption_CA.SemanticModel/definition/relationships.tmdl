@@ -1,0 +1,22 @@
+relationship 49e3a960-3f9f-4be0-85f1-fc4ac22fe1c5
+	fromColumn: '00 Measures'.mkt_skid
+	toColumn: '30 Customer'.mkt_skid
+
+relationship 24b0cdc6-1546-4459-980e-2638631ebecb
+	fromColumn: '00 Measures'.prod_skid
+	toColumn: '20 Product'.prod_skid
+
+relationship 69c6359a-59b4-4e51-a6d6-d27f11ec1f16
+	fromColumn: '00 Measures'.time_perd_id
+	toColumn: '11 Time Nielsen Calendar'.time_perd_id
+
+relationship 11afc4c0-a456-41c6-9935-3ecf8f462305
+	crossFilteringBehavior: bothDirections
+	fromColumn: '10 Time Nielsen Rolling Periods'.time_perd_id
+	toColumn: '11 Time Nielsen Calendar'.time_perd_id
+
+relationship 7a65c5d1-f0a3-4a48-8287-e0826bbc9bb6
+	isActive: false
+	fromColumn: '00 Measures'.time_perd_id
+	toColumn: '11 Time Nielsen Calendar'.time_perd_id_ya
+
